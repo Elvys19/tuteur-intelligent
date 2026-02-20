@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+  }
+
+  html {
+    @apply bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    transition: background-color 300ms ease, color 300ms ease;
+    padding-bottom: env(safe-area-inset-bottom);
+    overflow-x: hidden;
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Courier New', monospace;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, color, border-color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-primary-700 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-xl bg-secondary-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-secondary-700 focus:outline-none focus:ring-4 focus:ring-secondary-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input {
+    @apply w-full min-h-[44px] rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-100;
+  }
+
+  .card {
+    @apply rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Page container used across app */
+.page-container { @apply max-w-6xl mx-auto px-4 w-full; }
+
+/* softened theme */
+:root {
+  --rounded-xl: 1rem;
+}
+
+/* Confetti animation used for small celebration effect */
+.confetti-wrapper { position: relative; height: 48px; }
+.confetti-dot { position: absolute; width: 8px; height: 8px; border-radius: 9999px; opacity: 0; transform: translateY(0); }
+.confetti-dot.dot-1 { left: 10%; background:#60a5fa; animation: confetti-anim 900ms cubic-bezier(.2,.8,.2,1) forwards; }
+.confetti-dot.dot-2 { left: 30%; background:#f97316; animation: confetti-anim 1000ms cubic-bezier(.2,.8,.2,1) 80ms forwards; }
+.confetti-dot.dot-3 { left: 50%; background:#34d399; animation: confetti-anim 920ms cubic-bezier(.2,.8,.2,1) 40ms forwards; }
+.confetti-dot.dot-4 { left: 70%; background:#f43f5e; animation: confetti-anim 980ms cubic-bezier(.2,.8,.2,1) 120ms forwards; }
+.confetti-dot.dot-5 { left: 85%; background:#facc15; animation: confetti-anim 860ms cubic-bezier(.2,.8,.2,1) 20ms forwards; }
+
+@keyframes confetti-anim {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  60% { opacity: 1; transform: translateY(-36px) scale(1.05) rotate(15deg); }
+  100% { opacity: 0; transform: translateY(-80px) scale(0.6) rotate(45deg); }
+}
+
+/* subtle transitions and focus helpers */
+.fe-transition { transition: all 200ms ease; }
+.fe-smooth { transition: transform 240ms cubic-bezier(.2,.8,.2,1), box-shadow 240ms cubic-bezier(.2,.8,.2,1); }
+
+/* pop animation for XP gain */
+.animate-pop { animation: pop 800ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pop {
+  0% { transform: translateY(8px) scale(0.9); opacity: 0; }
+  40% { transform: translateY(-6px) scale(1.06); opacity: 1; }
+  100% { transform: translateY(-12px) scale(1); opacity: 1; }
+}
+
+/* hero gradient utility */
+.hero-gradient { background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,182,212,0.03)); }
+
+/* improved focus-visible for keyboard users */
+:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(16,185,129,0.12); border-radius: 0.5rem; }
+
+.glass-navbar {
+  @apply bg-white/80 dark:bg-slate-950/70 backdrop-blur;
+}
+
+.card-hover {
+  @apply hover:shadow-md dark:hover:bg-slate-900/80;
+}
+
+.lesson-reader {
+  background: linear-gradient(180deg, rgba(236, 253, 245, 0.55) 0%, rgba(240, 249, 255, 0.5) 45%, rgba(255, 251, 235, 0.45) 100%);
+}
+
+.lesson-prose {
+  @apply max-w-none rounded-2xl border border-slate-100 bg-white/90 p-6 text-slate-800 shadow-sm dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100;
+}
+
+.lesson-prose h1,
+.lesson-prose h2,
+.lesson-prose h3 {
+  @apply mb-3 mt-6 font-extrabold leading-tight text-emerald-700 dark:text-emerald-300;
+}
+
+.lesson-prose h2 { @apply text-2xl sm:text-3xl; }
+.lesson-prose h3 { @apply text-xl sm:text-2xl; }
+
+.lesson-prose p {
+  @apply mb-4 leading-relaxed;
+}
+
+.lesson-prose ul,
+.lesson-prose ol {
+  @apply mb-5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-800/60;
+}
+
+.lesson-prose ul { @apply list-disc pl-7; }
+.lesson-prose ol { @apply list-decimal pl-7; }
+.lesson-prose li { @apply mb-2; }
+
+.lesson-prose strong {
+  @apply rounded bg-amber-100 px-1 font-extrabold text-amber-900 dark:bg-amber-300/20 dark:text-amber-100;
+}
+
+.lesson-prose mark {
+  @apply rounded bg-yellow-100 px-1 text-slate-900 dark:bg-yellow-300/30 dark:text-yellow-50;
+}
+
+.lesson-size-sm { font-size: 0.98rem; }
+.lesson-size-md { font-size: 1.07rem; }
+.lesson-size-lg { font-size: 1.2rem; }
+
+.lesson-spacing-normal p { line-height: 1.65; }
+.lesson-spacing-comfort p { line-height: 1.9; }
+
+.lesson-callout {
+  @apply mb-4 rounded-2xl border px-4 py-3 shadow-sm;
+}
+
+.lesson-callout-title {
+  @apply mb-1 text-sm font-extrabold uppercase tracking-wide;
+}
+
+.lesson-callout-retain {
+  @apply border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100;
+}
+
+.lesson-callout-example {
+  @apply border-sky-200 bg-sky-50 text-sky-950 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100;
+}
+
+.lesson-callout-warning {
+  @apply border-rose-200 bg-rose-50 text-rose-950 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-100;
+}
+
+.copy-paper {
+  background-image:
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+  background-size: 100% 34px;
+  background-position: 0 12px;
+}
